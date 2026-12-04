@@ -1,0 +1,61 @@
+schema_version: 1
+
+context:
+  name: friendly
+  version: "0.7.22"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/${{ name[0] }}/${{ name }}/friendly-${{ version }}.tar.gz
+  sha256: 67dbeca90cb7895f50ce801f6797d5a8b8588290d2a19005b4f4360f3eaad4e6
+
+build:
+  number: 1
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv
+  python:
+    entry_points:
+      - friendly = friendly.__main__:main
+
+requirements:
+  host:
+    - pip
+    - python ${{ python_min }}.*
+    - setuptools
+    - wheel
+  run:
+    - python >=${{ python_min }}
+    - rich >=11
+    - pygments >=2.6
+    - friendly-traceback >=0.7.43
+    - friendly-styles >=0.2
+    - platformdirs
+
+tests:
+  - python:
+      imports:
+        - friendly
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+  - requirements:
+      run:
+        - pip
+        - python ${{ python_min }}.*
+    script:
+      - friendly --help
+
+about:
+  summary: Friendlier tracebacks in any language.
+  license: MIT
+  license_file: LICENSE
+  homepage: https://github.com/friendly-traceback/friendly
+  documentation: https://friendly-traceback.github.io/docs/index.html
+
+extra:
+  recipe-maintainers:
+    - thewchan
