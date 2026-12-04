@@ -1,5 +1,5 @@
 {% set name = "friendly" %}
-{% set version = "0.7.21" %}
+{% set version = "0.7.22" %}
 
 
 package:
@@ -7,11 +7,11 @@ package:
   version: {{ version }}
 
 source:
-  url: https://pypi.org/packages/source/{{ name[0] }}/{{ name }}/friendly-{{ version }}.tar.gz
-  sha256: 7417da84a9aff1a0a50c4bdc1dd594589abd3bf7333841c5313cf48616d5a9f2
+  url: https://files.pythonhosted.org/packages/source/{{ name[0] }}/{{ name }}/friendly-{{ version }}.tar.gz
+  sha256: 67dbeca90cb7895f50ce801f6797d5a8b8588290d2a19005b4f4360f3eaad4e6
 
 build:
-  number: 1
+  number: 0
   noarch: python
   script: {{ PYTHON }} -m pip install . -vv
   entry_points:
@@ -29,7 +29,7 @@ requirements:
     - pygments >=2.6
     - friendly-traceback >=0.7.43
     - friendly-styles >=0.2
-    - platformdirs    
+    - platformdirs
 
 test:
   imports:
